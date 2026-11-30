@@ -1,17 +1,22 @@
 # 订阅源列表：一行一个订阅地址（txt / m3u 均可）
-# 需要特定 UA 时在地址后追加 UA=值，例如：https://xxx.com/sub.m3u UA="Mozilla/5.0 ..."
-# 以下三条均于 2026-11-30 从本机实测可访问（HTTP 200）
+# 需要特定 UA 时在地址后追加 UA=值
+# 全部条目均于 2026-11-30 实测可访问（HTTP 200）
 
-# 主源：CCTV 全套 + 全国省级卫视，中文频道名，匹配最准（94 个频道）
-https://live.fanmingming.com/tv/m3u/index.m3u
+# ── 阶段一：先只验证这一条，跑通再往下加 ─────────────────────
+# 主源：CCTV-1~17 + 全国 30 个省级卫视，中文频道名，匹配最准（94 个频道）
+# 镜像优先（jsDelivr，GitHub Actions 与国内网络都稳）
+https://gcore.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/index.m3u
+# 直连（若镜像异常再启用；两者内容相同，勿同时启用）
+# https://live.fanmingming.com/tv/m3u/index.m3u
 
-# 备用源：多码率版本（同一频道有 50FPS / HEVC 多个接口，可让测速挑最优）
-https://live.fanmingming.com/tv/m3u/itv.m3u
+# ── 阶段二：确认上面生效、结果里出现大量 58.248.112.205 接口后，再加这条 ──
+# 同一频道的多码率版本（50FPS / HEVC），给测速更多候选，冗余更高（189 条）
+# https://gcore.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/itv.m3u
 
-# 补充源：iptv-org 中国区（英文频道名，匹配依赖 alias.txt，命中率较低但接口多）
+# ── 备选：iptv-org 中国区（英文频道名，靠 alias.txt 匹配，命中率低但接口多）──
+# 你现在的结果全部来自这一条，可保留作兜底
 https://iptv-org.github.io/iptv/countries/cn.m3u
-
-# GitHub 直连不稳时，用下面这个 jsDelivr 镜像替代上面 iptv-org 那条
+# GitHub 直连不稳时换镜像
 # https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u
 
 [WHITELIST]
