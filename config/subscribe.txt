@@ -2,11 +2,12 @@
 # 支持设置UA：https://xxx.com/subscribe.m3u UA="xxx"
 # This is a list of subscription sources, with one subscription address per line
 # Supports setting UA: https://xxx.com/subscribe.m3u UA="xxx"
-
-
-
-
-
+https://iptv-org.github.io/iptv/countries/cn.m3u UA=okHttp/Mod-1.5.0.0
+https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u UA=okHttp/Mod-1.5.0.0
+https://cdn.jsdelivr.net/gh/iptv-org/iptv@master/streams/cn.m3u UA=okHttp/Mod-1.5.0.0
+https://live.fanmingming.com/tv/m3u/index.m3u UA=okHttp/Mod-1.5.0.0
+https://live.fanmingming.com/tv/m3u/itv.m3u UA=okHttp/Mod-1.5.0.0
+https://live.fanmingming.com/tv/m3u/ipv4.m3u UA=okHttp/Mod-1.5.0.0
 [WHITELIST]
 # 以下是订阅源的白名单，白名单内的订阅源获取的接口将不会参与测速，始终保留至结果最前。
 # This is the whitelist for subscription sources. Subscription sources in the whitelist will not participate in speed testing and will always be retained at the front of the results.
